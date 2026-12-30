@@ -1,10 +1,12 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Check, Sun, Target, Repeat, Footprints, Scale, Settings, X, ArrowUp } from 'lucide-react'
+import { Check, Dumbbell, Sun, Target, Repeat, Footprints, Scale, Settings, X, ArrowUp } from 'lucide-react'
 import { ResponsiveContainer, LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, ReferenceLine } from 'recharts'
 import { useDB, uid, key, ago, empty, count, streaks, parseBackup, type Scope } from './store'
 
+import Workout, { Timer } from './Workout'
+
 type P = ReturnType<typeof useDB>
-const tabs = [['Today', Sun], ['Goals', Target], ['Habits', Repeat], ['Runs', Footprints], ['Body', Scale], ['Settings', Settings]] as const
+const tabs = [['Today', Sun], ['Workout', Dumbbell], ['Goals', Target], ['Habits', Repeat], ['Runs', Footprints], ['Body', Scale], ['Settings', Settings]] as const
 
 const Card = ({ title, children }: { title?: string; children: ReactNode }) => (
   <section className="card space-y-3">{title && <h2 className="font-bold">{title}</h2>}{children}</section>
@@ -65,6 +67,7 @@ function Today({ db, up }: P) {
           <Tick on={count(db, h.id, t) >= h.target} label={`${h.name} (${count(db, h.id, t)}/${h.target})`} click={() => up((d) => { const l = (d.log[h.id] ??= {}); l[t] = (l[t] ?? 0) >= h.target ? 0 : (l[t] ?? 0) + 1 })} />
           <span className="text-emerald-300 text-sm">{streaks(db, h).current} day streak</span></div>)}
       </Card>
+      <Timer id="aurora-focus" title="Focus timer" options={[1500, 3000, 5400]} />
       <Card title="Weight and sleep">
         <p className="text-2xl font-bold">{day.kg?.toFixed(1) ?? '–'} kg · {day.sleepMin ? `${Math.floor(day.sleepMin / 60)} h ${day.sleepMin % 60} min` : '– sleep'}</p>
         <p className="text-gray-400 text-sm">Edit these in the Body tab.</p>
@@ -199,7 +202,7 @@ function Prefs({ db, up, set }: P) {
 export default function App() {
   const store = useDB()
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('Today')
-  const View = { Today, Goals, Habits, Runs, Body, Settings: Prefs }[tab]
+  const View = { Today, Workout, Goals, Habits, Runs, Body, Settings: Prefs }[tab]
   return <>
     <div className="sky" />
     <svg className="fixed top-[25vh] inset-x-0 w-full h-40 -z-10" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden><path fill="#030705" opacity=".8" d="M0 100V70L60 25l45 40 60-55 70 65 50-35 55 40 60-30v50Z" /></svg>
