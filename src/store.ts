@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 export type Task = { id: string; title: string; date: string; time: string; done: boolean }
 export type Scope = 'daily' | 'monthly' | 'yearly'
-export type Habit = { id: string; name: string; scope: Scope; target: number; goalId?: string }
+export type Habit = { id: string; name: string; scope: Scope; target: number; goalId?: string; time?: string }
 export type Goal = { id: string; title: string; why: string; month: string; steps: { id: string; text: string; done: boolean }[]; target: number; habitId: string }
 export type Run = { id: string; date: string; km: number; sec: number; hr?: number }
 export type Day = { kg?: number; sleepMin?: number; water?: number }
