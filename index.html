@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ray 2027</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#160b3d">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff3d9a;--a2:#22d3ee;--bg:#160b3d;--t:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--t);font:15px Barlow,sans-serif;padding:14px 14px 100px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(45% 35% at 90% 5%,var(--a),transparent),radial-gradient(55% 40% at 0 35%,var(--a2),transparent),radial-gradient(50% 40% at 100% 70%,#8b5cf6,transparent),radial-gradient(60% 40% at 15% 100%,#ff8a1f,transparent),var(--bg)}
+main{max-width:1150px;margin:auto;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+section,nav{background:linear-gradient(135deg,#ffffff38,#ffffff0d 45%,#ffffff1f);border:1px solid #ffffff45;box-shadow:inset 0 1px 1px #ffffffaa,inset 0 -8px 20px #ffffff12,0 12px 32px #0a002055;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+section{border-radius:28px;padding:16px;min-width:0}
+.w{grid-column:1/-1}h1,.big{font:700 44px 'Barlow Condensed',sans-serif;margin:0}.hero{display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:72px;text-shadow:0 0 28px var(--a),3px 3px 0 var(--a)}h2{font-size:17px;margin:0 0 8px}h3{font-size:14px;margin:12px 0 0;color:#ffe66d}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;position:relative;font-weight:600}.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--a),#ffe66d,var(--a2) var(--p),#ffffff33 0);-webkit-mask:radial-gradient(transparent 58%,#000 60%);mask:radial-gradient(transparent 58%,#000 60%)}
+input,select,textarea,button{font:inherit;color:var(--t);background:#14063855;border:1px solid #ffffff50;border-radius:14px;padding:9px;max-width:100%;box-shadow:inset 0 1px 1px #ffffff55}
+label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0}input[type=checkbox]{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;padding:0;flex:none;display:grid;place-items:center;border-radius:10px;border:2px solid #ffffffaa;background:#ffffff1a;cursor:pointer;transition:transform .15s}
+input[type=checkbox]:active{transform:scale(.85)}input[type=checkbox]:checked{border-color:#fff;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:inset 0 2px 3px #ffffff99,0 0 14px var(--a)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+label:has(:checked) span{opacity:.6;text-decoration:line-through}:focus-visible{outline:2px solid #fff;outline-offset:2px}input[type=number],textarea{width:100%}button{cursor:pointer}.on{background:linear-gradient(135deg,var(--a),#8b5cf6);font-weight:600}small{opacity:.85}svg{width:100%}progress{width:100%;accent-color:var(--a)}::placeholder{color:#ffffffb0}
+.row{display:flex;gap:6px;margin:6px 0}.row .x{flex:1;min-width:0}
+.glass{position:relative;width:110px;height:160px;margin:10px auto;overflow:hidden;border:2px solid #ffffff99;border-radius:14px 14px 38px 38px;background:#ffffff14;box-shadow:inset 8px 0 14px #ffffff33}
+.liquid{position:absolute;inset:0;transform:translateY(var(--to));animation:rise 1s cubic-bezier(.3,1.5,.5,1)}
+.liquid svg{position:absolute;top:-10px;left:0;width:200%;height:180px;animation:wave 3s linear infinite}.liquid svg+svg{opacity:.5;animation:wave 1.9s linear infinite reverse}
+.liquid i{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;background:#ffffffaa;animation:bubble 2.6s ease-in infinite;opacity:0}
+@keyframes rise{from{transform:translateY(var(--from))}}@keyframes wave{to{transform:translateX(-50%)}}@keyframes bubble{20%{opacity:1}to{translate:0 -120px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.liquid,.liquid *{animation:none!important}}
+nav{position:fixed;z-index:2;bottom:8px;left:8px;right:8px;display:flex;gap:4px;overflow-x:auto;border-radius:99px;padding:7px}nav button{flex:1;border-radius:99px}
+@media(min-width:800px){body{padding:20px 20px 20px 160px}main{grid-template-columns:repeat(4,minmax(0,1fr))}nav{right:auto;left:16px;top:16px;bottom:16px;flex-direction:column;width:128px;border-radius:32px}nav button{flex:0}.h{grid-column:span 2}}
+</style></head><body><main id="m"></main><nav id="n"></nav><script>
+const KEY='ray2027',DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ORDER=[1,2,3,4,5,6,0];
+const G=(n,by,s)=>({n,by,s:s.split('|').map(x=>[x,0])});
+const def={accent:'#ff3d9a',accent2:'#22d3ee',bg:'#160b3d',look:2,log:{},runs:[],lifts:[],
+habits:['Wrist and forearm prep','Feet, ankles, knees, hips','Study','Guitar','In bed by 21:45'],
+wheel:{Strength:6,Running:3,Mobility:4,Sleep:5,Study:5,Guitar:4,Mood:6},
+goals:[G('Handstand push-up','Jun','Wrist checked and pain-free|30 s wall handstand|Pike push-ups 3×10|Freestanding HSPU'),G('90° handstand push-up','Dec','Clean HSPU first|Planche lean 30 s|First full rep'),G('Front lever','Sep','Tuck 20 s|Advanced tuck 15 s|Straddle 8 s|Full 5 s'),G('One-arm pull-up (may run into 2028)','Dec','Archer pull-ups 3×5|One-arm negative 8 s|First rep'),G('Half marathon, then full','Nov','10 km|16 km|21 km|Check race age rules for 42 km')]};
+const base=[['06:15','Wake up','0123456'],['06:30','Easy run','24'],['07:00','Long easy run','0'],['16:30','Study','12'],['15:00','Study','345'],['18:15','Pull and front lever','1'],['18:15','Push and handstand (stop if wrist hurts)','2'],['17:00','Legs, feet, hips','3'],['17:00','Pull and core','4'],['09:00','Skills, ankles, knees','6'],['14:30','Fersen till 16:00','6'],['19:30','Guitar','0123456']];
+let timer,busy,status='Not connected';
+const fresh=JSON.stringify(def);
+let d;try{const old=JSON.parse(localStorage.getItem(KEY));d={...def,...old};if(old&&!old.look)Object.assign(d,{accent:def.accent,bg:def.bg,look:2})}catch(e){d={...def}}
+d.week||=DAYS.map((_,w)=>base.filter(p=>p[2].includes(w)).map(p=>[p[0],p[1]]).sort());
+const iso=(x=new Date())=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const day=(k=iso())=>d.log[k]||(d.log[k]={done:{}});
+const yday=()=>{const x=new Date();x.setDate(x.getDate()-1);return iso(x)};
+const short=k=>new Date(k+'T12:00').toLocaleDateString('en',{month:'short',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const box=(t,h,c='w')=>`<section class="${c}"><h2>${t}</h2>${h}</section>`;
+const check=(on,act,t)=>`<label><span>${t}</span><input type="checkbox" ${on?'checked':''} onchange="${act}"></label>`;
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){document.title='Not saved: export your data'}}
+function save(){store(KEY,d);clearTimeout(timer);timer=setTimeout(sync,1500)}
+function streak(h){let c=0,x=new Date();if(!d.log[iso(x)]?.done[h])x.setDate(x.getDate()-1);while(d.log[iso(x)]?.done[h]){c++;x.setDate(x.getDate()-1)}return c}
+function chart(f,t,u,col){const v=[...Array(14)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-13+i);return[x.getDate(),+d.log[iso(x)]?.[f]||0]}),all=v.map(a=>a[1]).filter(a=>a),hi=Math.max(...all,1),last=all.at(-1);
+return box(t,`<div class="big">${last??'–'} <small>${u}</small></div><svg viewBox="0 0 280 100">${v.map(([D,y],i)=>`<rect x="${i*20+3}" y="${82-y/hi*76}" width="14" height="${y/hi*76}" rx="5" fill="${col}"/><text x="${i*20+10}" y="96" font-size="9" text-anchor="middle" fill="var(--t)">${D}</text>`).join('')}</svg>`,'w h')}
+const graphs=()=>chart('sleep','Sleep','hours','#a78bfa')+chart('weight','Weight','kg','#4ade80')+chart('screen','Screen time','hours','#fbbf24');
+const num=(f,t,k)=>`<label style="display:block">${t}<input type="number" step="any" min="0" value="${d.log[k]?.[f]??''}" onchange="day('${k}')['${f}']=this.value;up()"></label>`;
+const moment=k=>`<label style="display:block">A memorable moment<textarea rows="3" placeholder="What do you want to remember from this day?" onchange="day('${k}').memory=this.value;up()">${esc(d.log[k]?.memory||'')}</textarea></label>`;
+let shown=0;
+function glass(n){const y=v=>(100-Math.min(v,8)/8*90)+'%',from=shown;shown=n;
+const wave=c=>`<svg viewBox="0 0 200 180" preserveAspectRatio="none"><path fill="${c}" d="M0 10Q25 0 50 10T100 10T150 10T200 10V180H0Z"/></svg>`;
+return `<div class="glass" role="img" aria-label="${n} of 8 glasses"><div class="liquid" style="--from:${y(from)};--to:${y(n)}">${wave('#22d3ee')+wave('#3b82f6')}${n?'<i style="left:20%"></i><i style="left:55%;animation-delay:.9s"></i><i style="left:78%;animation-delay:1.7s"></i>':''}</div></div>`}
+function wheel(){const k=Object.keys(d.wheel),pt=(i,r)=>{const a=i/k.length*6.283-1.571;return[150+Math.cos(a)*r,130+Math.sin(a)*r]};
+return box('Life wheel',`<svg viewBox="0 0 300 260"><polygon fill="none" stroke="#fff3" points="${k.map((_,i)=>pt(i,90))}"/><polygon fill="var(--a)" fill-opacity=".5" points="${k.map((x,i)=>pt(i,d.wheel[x]*9))}"/>${k.map((x,i)=>`<text fill="var(--t)" font-size="11" text-anchor="middle" x="${pt(i,108)[0]}" y="${pt(i,108)[1]}">${x}</text>`).join('')}</svg>`+k.map(x=>`<label>${x}<input type="range" min="1" max="10" value="${d.wheel[x]}" onchange="d.wheel['${x}']=+this.value;up()"></label>`).join(''),'w h')}
+const GROUPS={Chest:/push|dip|planche/i,Shoulders:/push|dip|handstand|hspu|planche/i,Arms:/push|pull|chin|dip|row|archer|handstand/i,Back:/pull|chin|row|lever|archer/i,Core:/core|hollow|(leg|knee).?raise|l-sit|lever|plank|sit.?up|crunch/i,Legs:/nordic|deadlift|hip thrust|leg(?!.?raise)|squat|lunge|calf|calves|ankle|knee|hip|run/i};
+function trained(){const all=[...d.lifts.map(l=>[l.date,l.ex]),...d.runs.map(r=>[r.date,'run'])];for(const k in d.log)for(const x in d.log[k].done)if(x.startsWith('p:')&&d.log[k].done[x])all.push([k,x.slice(2)]);
+return Object.fromEntries(Object.entries(GROUPS).map(([g,re])=>[g,new Set(all.filter(a=>re.test(a[1].replace(/with .*assist/i,''))).map(a=>a[0])).size]))}
+function figure(){const t=trained(),lv=g=>Math.min(t[g]/80,1);
+// group, x, y, rx, ry, angle
+const arms=[['Shoulders',64,73,10,14,32],['Arms',55,106,7,19,15],['Arms',45,151,6,23,15]],calf=['Legs',79,298,7,25,2];
+const front=[...arms,['Back',89,56,7,4,-28],['Chest',86,83,13,12,-8],['Core',94,108,5,7,0],['Core',94,124,5,7,0],['Core',94,140,5,7,0],['Core',94,160,5,11,8],['Core',79,132,4,19,-6],['Legs',79,226,10,38,5],['Legs',92,250,4,15,0],calf];
+const back=[...arms,['Back',91,70,9,20,35],['Back',82,112,10,27,-20],['Back',95,140,4,23,0],['Legs',86,185,12,15,0],['Legs',79,234,8,35,5],['Legs',91,232,5,32,2],calf];
+const view=(list,x,name)=>{const half=`<path d="M101 46L88 50C68 55 54 60 52 80L41 130 32 182 43 188 58 137 68 106 74 150 69 185 68 240 73 272 70 342 87 342 90 275 97 210 101 196Z" fill="#ffffff1c"/>`+list.map(([g,cx,cy,rx,ry,r])=>{const k=lv(g);return `<g transform="translate(${cx} ${cy}) rotate(${r}) scale(${1+k*.4} ${1+k*.15})"><ellipse rx="${rx}" ry="${ry}" fill="var(--a)" fill-opacity="${.3+k*.7}" stroke="var(--bg)"/><path d="M0 ${-ry*.8}Q${rx*.3} 0 0 ${ry*.8}M${-rx*.5} ${-ry*.5}Q${-rx*.2} 0 ${-rx*.4} ${ry*.5}" fill="none" stroke="var(--bg)" stroke-opacity=".5" stroke-width=".7"/></g>`}).join('');
+return `<g transform="translate(${x} 0)"><circle cx="100" cy="27" r="17" fill="#ffffff30"/>${half}<g transform="matrix(-1 0 0 1 200 0)">${half}</g><text x="100" y="360" text-anchor="middle" font-size="11" fill="var(--t)">${name}</text></g>`};
+return box('Your training body',`<svg viewBox="20 0 340 366">${view(front,0,'Front')}${view(back,180,'Back')}</svg><small>Training days: ${Object.entries(t).map(([g,c])=>g+' '+c).join(', ')}. Each muscle is full at 80 days. One day counts once, and rest days never shrink it.</small>`,'w h')}
+function paste(t){const lines=t.split('\n').map(x=>x.trim()).filter(Boolean),h=lines.find(x=>/ - \w{3,} \d{1,2}, \d{4}$/.test(x)),when=h&&date(h.split(' - ').pop());if(!when)return alert('Paste the whole Calitracker text, including the title line with the date.');let c=0,f=0;for(const x of lines){const i=x.indexOf(': ');if(i<1)continue;f++;c+=add(d.lifts,{date:when,ex:x.slice(0,i),sets:x.slice(i+2).replace(/\s+/g,' ').replace(/ ,/g,',')})}up();alert(f?c+' new exercises saved for '+when+'.':'No exercises found.')}
+const conf=()=>{try{return JSON.parse(localStorage.getItem('ray2027-sync'))}catch(e){return null}};
+const norm=x=>JSON.stringify(x,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
+const same=(a,b)=>norm(a)===norm(b),obj=x=>x&&typeof x=='object';
+function merge(b,l,r){if(same(l,r)||same(r,b))return l;if(same(l,b))return r;
+if(Array.isArray(l)&&Array.isArray(r)){const o=Array.isArray(b)?b:[];if(l.length==r.length&&l.length==o.length)return l.map((x,i)=>merge(o[i],x,r[i]));
+const has=(a,x)=>a.some(y=>same(x,y));return[...l.filter(x=>has(r,x)||!has(o,x)),...r.filter(x=>!has(l,x)&&!has(o,x))]}
+if(obj(l)&&obj(r)){const o=obj(b)?b:{},out={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=merge(o[k],l[k],r[k]);if(v!==undefined)out[k]=v}return out}
+return l===undefined?r:l}
+const gh=(c,path,opt={})=>fetch('https://api.github.com/repos/'+c.repo+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});
+const enc=t=>btoa(Array.from(new TextEncoder().encode(t),b=>String.fromCharCode(b)).join(''));
+const dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function say(t){status=t;const e=document.getElementById('st');if(e)e.textContent=t}
+const typing=()=>{const e=document.activeElement;return e&&(e.tagName=='TEXTAREA'||e.tagName=='INPUT'&&!['checkbox','file','range'].includes(e.type))};
+async function sync(){const c=conf();if(!c)return;if(busy||typing()){clearTimeout(timer);timer=setTimeout(sync,3000);return}busy=true;
+try{const res=await gh(c,'/contents/data.json');if(!res.ok&&res.status!=404)throw res.status;
+const file=res.ok?await res.json():null,remote=file?JSON.parse(dec(file.content)):null;
+if(typing())return;
+let base;try{base=JSON.parse(localStorage.getItem('ray2027-base'))}catch(e){}
+if(remote){const next=merge(base||JSON.parse(fresh),d,remote);if(!same(next,d)){d=next;store(KEY,d);draw()}}
+const sent=JSON.parse(JSON.stringify(d));
+if(!remote||!same(sent,remote)){const put=await gh(c,'/contents/data.json',{method:'PUT',body:JSON.stringify({message:'sync',content:enc(JSON.stringify(sent)),sha:file?.sha})});
+if(put.status==409||put.status==422){timer=setTimeout(sync,2000);return}if(!put.ok)throw put.status}
+store('ray2027-base',sent);say('Synced at '+new Date().toLocaleTimeString())}
+catch(e){say(e==401?'GitHub rejected the token. Connect again.':e==403||e==404?'No access. Check the repository name and token permission.':'Could not sync. Will try again.')}
+finally{busy=false}}
+async function connect(){const c={repo:rn.value.trim(),token:tk.value.trim()};if(!c.repo||!c.token)return alert('Enter both the repository and the token.');
+try{const r=await gh(c,'');if(!r.ok)return alert('GitHub could not open that repository. Check the name and token.');if(!(await r.json()).private)return alert('That repository is public. Use a private one.')}catch(e){return alert('No internet connection.')}
+store('ray2027-sync',c);localStorage.removeItem('ray2027-base');say('Connecting…');draw();sync()}
+function unlink(){localStorage.removeItem('ray2027-sync');localStorage.removeItem('ray2027-base');say('Not connected');draw()}
+const syncBox=()=>box('Sync between devices',`<p id="st">${status}</p>`+(conf()?`<button onclick="sync()">Sync now</button> <button onclick="unlink()">Disconnect</button>`:'<input id="rn" placeholder="username/ray-data" autocapitalize="off" style="width:100%"><input id="tk" type="password" placeholder="GitHub token" style="width:100%;margin:6px 0"><button class="on" onclick="connect()">Connect</button>'));
+const views={
+Today(){const l=day(),now=new Date(),w=now.getDay(),keys=[...d.week[w].map(p=>'p:'+p[1]),...d.habits],pct=Math.round(keys.filter(k=>l.done[k]).length/(keys.length||1)*100);
+return `<section class="w hero"><div><h1>${now.toLocaleDateString('en',{month:'short',day:'numeric'})}</h1>Let’s go, Ray</div><div class="ring" style="--p:${pct}%">${pct}%</div></section>`
++box('Today’s plan',d.week[w].map((p,i)=>check(l.done['p:'+p[1]],`tick('p:'+d.week[${w}][${i}][1],this.checked)`,`${p[0]} ${esc(p[1])}`)).join(''),'w h')
++box('Habits',d.habits.map((h,i)=>check(l.done[h],`tick(d.habits[${i}],this.checked)`,`${esc(h)} <small>🔥${streak(h)}</small>`)).join('')+'<div class="row"><input class="x" id="nh" placeholder="New habit"><button onclick="if(nh.value.trim()){d.habits.push(nh.value.trim());up()}">Add</button></div>','w h')
++box('Check-in',`<h3>Today, ${short(iso())}</h3>`+num('sleep','Sleep (hours)',iso())+num('weight','Weight (kg)',iso())+`<h3>Yesterday, ${short(yday())}</h3>`+num('screen','Screen time (hours)',yday())+num('steps','Steps',yday())+num('mood','Mood (1–5)',yday())+moment(yday()),'')
++box('Water',`<div class="big">${l.water||0} <small>/ 8 glasses</small></div>${glass(l.water||0)}<button aria-label="Remove a glass" onclick="water(-1)">−</button> <button class="on" onclick="water(1)">Add a glass</button>`,'')+figure()+graphs()},
+Week(){return ORDER.map(w=>box(DAYS[w],d.week[w].map((p,i)=>`<div class="row"><input type="time" value="${p[0]}" onchange="edit(${w},${i},0,this.value)"><input class="x" value="${esc(p[1])}" onchange="edit(${w},${i},1,this.value)"><button aria-label="Delete" onclick="d.week[${w}].splice(${i},1);up()">✕</button></div>`).join('')+`<button onclick="d.week[${w}].push(['12:00','New item']);up()">Add to ${DAYS[w]}</button>`,'w h')).join('')},
+Goals(){return d.goals.map((g,i)=>box(`${esc(g.n)} <small>by ${g.by}</small>`,`<progress max="${g.s.length}" value="${g.s.filter(s=>s[1]).length}"></progress>`+g.s.map((s,j)=>check(s[1],`d.goals[${i}].s[${j}][1]=this.checked;up()`,esc(s[0]))).join(''),'w h')).join('')},
+Training(){return figure()+box('Import from Strava','<small>Choose activities.csv from your Strava archive.</small><input type="file" accept=".csv" onchange="read(this,strava)">','w h')
++box('Paste from Calitracker','<textarea id="cp" rows="6" placeholder="Tap Copy Text in Calitracker, then paste here"></textarea><button class="on" onclick="paste(cp.value)">Save workout</button>','w h')+box('Import from Calitracker','<small>Choose your exported workout CSV.</small><input type="file" accept=".csv" onchange="read(this,cali)">','w h')
++box('Runs','<div class="row"><input class="x" id="km" type="number" placeholder="km"><input class="x" id="min" type="number" placeholder="min"><button onclick="addRun()">Add</button></div>'+[...d.runs].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(r=>`<div>${r.date}: ${r.km} km, ${(r.min/r.km).toFixed(1)} min/km</div>`).join(''),'w h')
++box('Calisthenics','<div class="row"><input class="x" id="ex" placeholder="Exercise"><input class="x" id="sets" placeholder="3 × 8"><button onclick="addLift()">Add</button></div>'+[...d.lifts].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20).map(r=>`<div>${r.date}: ${esc(r.ex)}, ${esc(r.sets)}</div>`).join(''),'w h')},
+Trends(){return graphs()+chart('steps','Steps','','#22d3ee')+chart('mood','Mood','of 5','#ff6ab5')+wheel()},
+Moments(){const y=yday();return box('Yesterday, '+short(y),moment(y))+box('Earlier moments',Object.keys(d.log).sort().reverse().filter(k=>k!=y&&(d.log[k].memory||d.log[k].note)).map(k=>`<p><small>${short(k)}, ${k.slice(0,4)}</small><br>${esc([d.log[k].memory,d.log[k].note].filter(Boolean).join(' · '))}</p>`).join('')||'<small>Your saved moments will appear here.</small>')},
+Settings(){return syncBox()+box('Look',`<button onclick="theme('#ff3d9a','#160b3d','#22d3ee')">Neon pink</button> <button onclick="theme('#ff6a2b','#3a0d2e','#ffd23f')">Sunset</button> <button onclick="theme('#10e0a0','#04243a','#3b82f6')">Aurora green</button><label>Accent<input type="color" value="${d.accent}" onchange="theme(this.value,d.bg)"></label><label>Background (keep it dark)<input type="color" value="${d.bg}" onchange="theme(d.accent,this.value)"></label>`)
++box('Habits, one per line',`<textarea rows="6" onchange="d.habits=this.value.split('\\n').filter(x=>x.trim());up()">${esc(d.habits.join('\n'))}</textarea>`)
++box('Reminders and backup','<button onclick="ics()">Download calendar reminders</button> <button onclick="dl(\'ray2027-backup.json\',JSON.stringify(d))">Export data</button><p><small>Import a backup (replaces data here)</small></p><input type="file" accept=".json" onchange="read(this,restore)">')}};
+let cur='Today';
+function up(){save();draw()}
+function draw(){const s=document.documentElement.style;s.setProperty('--a',d.accent);s.setProperty('--bg',d.bg);s.setProperty('--a2',d.accent2);m.innerHTML=views[cur]();n.innerHTML=Object.keys(views).map(v=>`<button class="${v==cur?'on':''}" onclick="cur='${v}';draw();scrollTo(0,0)">${v}</button>`).join('')}
+function tick(k,v){day().done[k]=v;up()}
+function water(x){day().water=Math.max(0,(day().water||0)+x);up()}
+function edit(w,i,f,v){d.week[w][i][f]=v;d.week[w].sort();up()}
+function theme(a,b,c){d.accent=a;d.bg=b;if(c)d.accent2=c;up()}
+function addRun(){if(+km.value>0&&+min.value>0){d.runs.push({date:iso(),km:+km.value,min:+min.value});up()}}
+function addLift(){if(ex.value){d.lifts.push({date:iso(),ex:ex.value,sets:sets.value});up()}}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click()}
+function read(i,f){i.files[0]?.text().then(f)}
+function restore(t){try{const x=JSON.parse(t);if(!x.log||!x.goals)throw 0;d={...d,...x};up()}catch(e){alert('That is not a backup file from this app.')}}
+function parse(t){const rows=[[]];let v='',q=false;t=t.replace(/^\ufeff/,'').trim();const sep=t.split('\n')[0].includes(';')?';':',';for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=c}else if(c=='"')q=true;else if(c==sep){rows.at(-1).push(v);v=''}else if(c=='\n'){rows.at(-1).push(v);v='';rows.push([])}else if(c!='\r')v+=c}rows.at(-1).push(v);const h=rows.shift().map(x=>x.toLowerCase().trim());return{rows,col:(...names)=>{for(const x of names){const i=h.findIndex(k=>k.includes(x));if(i>=0)return i}return-1}}}
+const date=s=>{if(/^\d{4}-\d\d-\d\d/.test(s))return s.slice(0,10);const x=new Date(s);return isNaN(x)?null:iso(x)};
+function add(list,item){const k=JSON.stringify(item);if(list.some(x=>JSON.stringify(x)==k))return 0;list.push(item);return 1}
+function strava(t){const{rows,col}=parse(t),D=col('activity date'),T=col('activity type'),K=col('distance'),S=col('moving time','elapsed time');if([D,T,K,S].includes(-1))return alert('Columns not recognised. Use activities.csv from Strava in English.');let c=0;for(const r of rows){const day_=date(r[D]),km=parseFloat(String(r[K]).replace(',','.')),min=Math.round(r[S]/60);if(day_&&/run/i.test(r[T])&&km>0&&min>0)c+=add(d.runs,{date:day_,km,min})}up();alert(c+' new runs imported.')}
+function cali(t){const{rows,col}=parse(t),D=col('date','start'),E=col('exercise'),R=col('reps'),S=col('seconds','time','duration'),W=col('weight');if(D<0||E<0)return alert('Columns not recognised. Send Claude the first few lines of the file.');let c=0;const seen={};for(const r of rows){const day_=date(r[D]||'');if(!day_||!r[E])continue;let s=r[R]?r[R]+' reps':r[S]?r[S]+' time':'';if(+r[W])s+=' +'+r[W]+' weight';const k=day_+r[E]+s;seen[k]=(seen[k]||0)+1;c+=add(d.lifts,{date:day_,ex:r[E],sets:s+' (set '+seen[k]+')'})}up();alert(c+' new sets imported.')}
+function ics(){let out='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ray2027//EN\r\n';d.week.forEach((list,w)=>list.forEach((p,i)=>{const at=(20270101+(w+2)%7)+'T'+p[0].replace(':','')+'00';out+=`BEGIN:VEVENT\r\nUID:${w}-${i}@ray2027\r\nDTSTAMP:20261230T000000Z\r\nDTSTART:${at}\r\nDURATION:PT30M\r\nRRULE:FREQ=WEEKLY;UNTIL=20271231T235959\r\nSUMMARY:${p[1].replace(/[,;]/g,'\\$&')}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nTRIGGER:-PT10M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}));dl('ray2027-reminders.ics',out+'END:VCALENDAR')}
+draw();sync();setInterval(()=>{if(!document.hidden)sync()},30000);addEventListener('focus',sync);addEventListener('online',sync);document.addEventListener('visibilitychange',sync);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
